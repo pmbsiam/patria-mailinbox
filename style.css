@@ -5,3 +5,5 @@
 
 .category-tabs{display:flex;align-items:stretch;gap:0;border-bottom:1px solid #e8eaed;margin:0 0 6px}.category-tabs[hidden]{display:none}.category-tabs button{position:relative;flex:1;min-height:48px;border:0;background:transparent;color:#5f6368;font-size:13px;font-weight:600;cursor:pointer}.category-tabs button:hover{background:#f6f8fc}.category-tabs button.active{color:#0b57d0}.category-tabs button.active:after{content:"";position:absolute;bottom:-1px;left:12px;right:12px;height:3px;border-radius:3px 3px 0 0;background:#0b57d0}
 @media(max-width:760px){.category-tabs{margin:0 8px 5px}.category-tabs button{min-height:44px;font-size:12px}.category-tabs button.active:after{left:5px;right:5px}}
+
+.ui-icon{width:18px;height:18px;display:inline-block;flex:0 0 auto;vertical-align:middle;stroke:currentColor}.nav .ui-icon{width:18px;height:18px;margin-right:12px}.compose .ui-icon{width:18px;height:18px;margin-right:8px}.toolbar .ui-icon,.mobilemenu .ui-icon,.search .ui-icon{width:18px;height:18px}.reader-actions .ui-icon{width:16px;height:16px}
