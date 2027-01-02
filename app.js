@@ -14,12 +14,13 @@ function shell(){
 $("#app").innerHTML=`<header class="top"><button class="mobilemenu" id="mobilemenu">☰</button><div class="brand"><span class="mark">P</span><span>Patria Mail</span></div><div class="search"><span>⌕</span><input id="search" placeholder="Search in mail"></div><button class="account" id="account">${esc(initials(email))}</button></header>
 <div class="picker" id="picker" hidden><b>Patria Account</b><p>${esc(email)}</p><button id="switch">Switch account / Add account</button><button id="logout">Sign out</button></div>
 <div class="layout"><aside id="sidebar"><button class="compose" id="compose">✎ <span>Compose</span></button><div class="nav active" data-folder="inbox">▣ <span>Inbox</span><b class="count" id="inbox-count"></b></div><div class="nav" data-folder="sent">➤ <span>Sent</span></div><div class="sidebar-foot">Patria Mail · ${new Date().getFullYear()}</div></aside>
-<main class="main"><div class="toolbar"><button id="refresh" title="Refresh">↻</button><button id="selectall">☷</button><span class="toolbar-label" id="list-count"></span></div><div id="content"><h1 class="heading" id="heading">Inbox</h1><div class="list" id="list"><div class="empty">Loading messages…</div></div></div></main></div>`;
+<main class="main"><div class="toolbar"><button id="refresh" title="Refresh" aria-label="Refresh">↻</button><button id="selectall" title="Select messages" aria-label="Select messages">☷</button><span class="toolbar-label" id="list-count"></span></div><button class="mobile-compose" id="mobile-compose">✎ <span>Compose</span></button><div id="content"><h1 class="heading" id="heading">Inbox</h1><div class="list" id="list"><div class="empty">Loading messages…</div></div></div></main></div>`;
 $("#account").onclick=()=>$("#picker").hidden=!$("#picker").hidden;
 $("#switch").onclick=login;
 $("#logout").onclick=async()=>{try{await api("/api/logout",{method:"POST"})}catch{}localStorage.removeItem("patria_token");localStorage.removeItem("patria_email");login()};
 document.querySelectorAll("[data-folder]").forEach(n=>n.onclick=()=>{folder=n.dataset.folder;document.querySelectorAll("[data-folder]").forEach(x=>x.classList.toggle("active",x===n));$("#sidebar").classList.remove("show");load()});
 $("#compose").onclick=()=>compose();
+$("#mobile-compose").onclick=()=>compose();
 $("#refresh").onclick=load;
 $("#selectall").onclick=()=>document.querySelectorAll(".mailrow input").forEach(x=>x.checked=!x.checked);
 $("#search").oninput=render;
